@@ -10,6 +10,10 @@ updates:
     open-pull-requests-limit: 10
     labels:
       - "dependencies"
+    # Major nie als Versionsupdate (Björn 07.12.2026): Majors einmal im Quartal als eigener Auftrag. Sicherheitsupdates bleiben (update-types wirkt nur auf Versionsupdates).
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
     commit-message:
       prefix: "chore(deps)"
     groups:
@@ -26,5 +30,9 @@ updates:
     labels:
       - "dependencies"
       - "ci"
+    # Major nie als Versionsupdate (Björn 07.12.2026): Majors einmal im Quartal als eigener Auftrag. Sicherheitsupdates bleiben (update-types wirkt nur auf Versionsupdates).
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
     commit-message:
       prefix: "chore(ci)"
